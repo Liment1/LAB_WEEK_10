@@ -24,9 +24,9 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.text_total, total)
     }
     private fun prepareViewModel(){
-        model.total.observe(this) { total ->
-            updateText(total)
-        }
+        model.total.observe(this, {
+            updateText(it)
+        })
         findViewById<Button>(R.id.button_increment).setOnClickListener {
             model.incrementTotal()
         }
